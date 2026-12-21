@@ -1,25 +1,26 @@
 // Static Assets handles the UI. This read-only route exposes published atlas
 // files only. Use a dedicated bucket containing exclusively public releases.
-// The superseded snapshot still has indexes referencing a withdrawn graph.
-// Reject it before looking in the immutable edge cache.
-const retiredPrefix = 'snapshots/e87b8062829ecfc83c26-e28c3cb9909f4d92/';
+import { resolveAtlasKey } from './atlas-compat.js';
 const versioned = /^snapshots\/[0-9a-f]{20}-[0-9a-f]{16}\/(?:catalog\.json|previews\.json|search\/(?:graphs|prs)\.json|summaries\/(?:[a-f0-9]{2}|other)\.json|(?:graphs|details)\/[a-f0-9]{2}\/[a-f0-9]{24}\.json|(?:repos|relations|listings)\/[a-f0-9]{24}\.json(?:\.(?:RIGHT|DOWN))?)\.gz(?:\.part\d+)?$/;
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/atlas/')) return new Response(null, { status: 404 });
-    const key = url.pathname.slice('/atlas/'.length);
-    const latest = key === 'latest.json';
-    if (!latest && !versioned.test(key)) return new Response(null, { status: 404 });
+    const requested = url.pathname.slice('/atlas/'.length);
+    const latest = requested === 'latest.json';
+    if (!latest && !versioned.test(requested)) return new Response(null, { status: 404 });
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
-    if (key.startsWith(retiredPrefix)) {
+    const key = resolveAtlasKey(requested);
+    if (key === null) {
       return new Response(null, { status: 410, headers: { 'Cache-Control': 'no-store' } });
     }
     const head = request.method === 'HEAD';
     const cacheable = !head && !latest;
+    // Never reuse an edge response from before the index was corrected.
+    url.pathname = '/atlas/' + key;
     url.search = '';
     const cacheKey = new Request(url.toString());
     if (cacheable) {
