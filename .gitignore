@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+dist/
+dist-*/
+.env
+.env.*
+.dev.vars*
+*.zip
+*.sqlite*
+test-results/
+*.log

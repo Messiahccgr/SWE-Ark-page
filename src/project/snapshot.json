@@ -1,0 +1,186 @@
+{
+  "snapshot": "e87b8062829ecfc83c26",
+  "generated_at": "2026-12-16T11:46:08.101469+00:00",
+  "n_graphs": 70383,
+  "n_prs": 130820,
+  "n_repos": 132,
+  "scenarios": {
+    "A1": 15098,
+    "A2": 608,
+    "B1": 2020,
+    "B2": 3020,
+    "C1": 746,
+    "C2": 48,
+    "D1": 530,
+    "D2": 146,
+    "E1": 13388,
+    "E2": 1457,
+    "F1": 27633,
+    "F2": 4849,
+    "F3": 499,
+    "G1": 116,
+    "G2": 68,
+    "H1": 1,
+    "H2": 2,
+    "J1": 53,
+    "J2": 95,
+    "J3": 6
+  },
+  "scopes": {
+    "same_branch": 37061,
+    "cross_branch": 33165,
+    "cross_repo": 157
+  },
+  "graphs": [
+    {
+      "id": "p:fastapi__fastapi+pydantic__pydantic#H2-38981ed0de",
+      "scenario": "H2",
+      "scope": "cross_repo",
+      "repo": "fastapi/fastapi",
+      "nodes": [
+        {
+          "repo": "pydantic/pydantic",
+          "pr": 4516,
+          "branch": "main",
+          "title": "Switching to `pydantic_core`",
+          "date": "2022-11-02",
+          "reference": true
+        },
+        {
+          "repo": "pydantic/pydantic",
+          "pr": 5689,
+          "branch": "main",
+          "title": "Rename AnalyzedType to TypeAdapter",
+          "date": "2023-05-05",
+          "reference": true
+        },
+        {
+          "repo": "fastapi/fastapi",
+          "pr": 9816,
+          "branch": "master",
+          "title": "✨ Add support for Pydantic v2",
+          "date": "2023-07-07",
+          "reference": false
+        },
+        {
+          "repo": "pydantic/pydantic",
+          "pr": 12028,
+          "branch": "main",
+          "title": "Emit warning when field-specific metadata is used in invalid contexts",
+          "date": "2025-07-18",
+          "reference": true
+        },
+        {
+          "repo": "fastapi/fastapi",
+          "pr": 14036,
+          "branch": "master",
+          "title": "👽️ Ensure compatibility with Pydantic 2.12.0",
+          "date": "2025-10-08",
+          "reference": false
+        }
+      ],
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "r:modelcontextprotocol__python-sdk#F2-20cf9d9575",
+      "scenario": "F2",
+      "scope": "cross_branch",
+      "repo": "modelcontextprotocol/python-sdk",
+      "nodes": [
+        {
+          "repo": "modelcontextprotocol/python-sdk",
+          "pr": 2010,
+          "branch": "main",
+          "title": "fix: pass conformance auth scenarios, add RFC 8707 resource validation",
+          "date": "2026-02-09",
+          "reference": false
+        },
+        {
+          "repo": "modelcontextprotocol/python-sdk",
+          "pr": 2068,
+          "branch": "v1.x",
+          "title": "ci: backport conformance tests from main to v1.x",
+          "date": "2026-02-16",
+          "reference": false
+        },
+        {
+          "repo": "modelcontextprotocol/python-sdk",
+          "pr": 2069,
+          "branch": "v1.x",
+          "title": "fix: add RFC 8707 resource validation to OAuth client",
+          "date": "2026-02-17",
+          "reference": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "r:webpack__css-loader#A1-507de1e52a",
+      "scenario": "A1",
+      "scope": "same_branch",
+      "repo": "webpack/css-loader",
+      "nodes": [
+        {
+          "repo": "webpack/css-loader",
+          "pr": 1140,
+          "branch": "master",
+          "title": "feat: add `icss` option",
+          "date": "2020-07-29",
+          "reference": false
+        },
+        {
+          "repo": "webpack/css-loader",
+          "pr": 1150,
+          "branch": "master",
+          "title": "feat: add `module.type` option, the `icss` option is deprecated",
+          "date": "2020-07-31",
+          "reference": false
+        },
+        {
+          "repo": "webpack/css-loader",
+          "pr": 1192,
+          "branch": "master",
+          "title": "Feat: auto enable icss modules",
+          "date": "2020-09-22",
+          "reference": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}
