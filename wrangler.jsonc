@@ -4,6 +4,9 @@
   "compatibility_date": "2026-01-01",
   "main": "./worker.js",
   "workers_dev": true,
+  "build": {
+    "command": "npm run build:atlas"
+  },
   "assets": {
     "directory": "./dist-atlas",
     "not_found_handling": "none",
