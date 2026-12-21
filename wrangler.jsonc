@@ -5,7 +5,7 @@
   "main": "./worker.js",
   "workers_dev": true,
   "build": {
-    "command": "npm run build:atlas && node scripts/prepare-compat.mjs --publish"
+    "command": "npm run build:atlas"
   },
   "assets": {
     "directory": "./dist-atlas",
