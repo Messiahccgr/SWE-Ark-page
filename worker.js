@@ -1,5 +1,8 @@
 // Static Assets handles the UI. This read-only route exposes published atlas
 // files only. Use a dedicated bucket containing exclusively public releases.
+// The superseded snapshot still has indexes referencing a withdrawn graph.
+// Reject it before looking in the immutable edge cache.
+const retiredPrefix = 'snapshots/e87b8062829ecfc83c26-e28c3cb9909f4d92/';
 const versioned = /^snapshots\/[0-9a-f]{20}-[0-9a-f]{16}\/(?:catalog\.json|previews\.json|search\/(?:graphs|prs)\.json|summaries\/(?:[a-f0-9]{2}|other)\.json|(?:graphs|details)\/[a-f0-9]{2}\/[a-f0-9]{24}\.json|(?:repos|relations|listings)\/[a-f0-9]{24}\.json(?:\.(?:RIGHT|DOWN))?)\.gz(?:\.part\d+)?$/;
 
 export default {
@@ -11,6 +14,9 @@ export default {
     if (!latest && !versioned.test(key)) return new Response(null, { status: 404 });
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
+    if (key.startsWith(retiredPrefix)) {
+      return new Response(null, { status: 410, headers: { 'Cache-Control': 'no-store' } });
     }
     const head = request.method === 'HEAD';
     const cacheable = !head && !latest;

@@ -1,3 +1,6 @@
+import { format } from '../types';
+import snapshot from './snapshot.json';
+
 export const projectText = {
   en: {
     project: 'Overview', data: 'Scenarios', verification: 'Verification',
@@ -9,7 +12,7 @@ export const projectText = {
 
     dataKicker: 'Part I · Real-World Development Data',
     dataTitle: 'Development Graphs Across Commits, Branches, and Repositories',
-    dataIntro: 'Real software development unfolds as linked pull requests rather than isolated single-commit patches. From the version histories of 132 active open-source repositories, SWE-Ark mines verified code, symbol, and history dependencies to construct 70,383 directed development graphs across three evolution scopes, 9 scenario groups, and 20 concrete development patterns.',
+    dataIntro: `Real software development unfolds as linked pull requests rather than isolated single-commit patches. From the version histories of ${format(snapshot.n_repos)} active open-source repositories, SWE-Ark mines verified code, symbol, and history dependencies to construct ${format(snapshot.n_graphs)} directed development graphs across three evolution scopes, 9 scenario groups, and 20 concrete development patterns.`,
     settingNotes: [
       'Incremental capability growth, refactoring, parallel decomposition, fan-in integration, staged API deprecation, and iterative bugfixes on one target branch.',
       'Feature and bugfix porting, prerequisite backports, conflicting branch convergence, and selective commit sync across divergent release branches.',
@@ -53,7 +56,7 @@ export const projectText = {
 
     dataKicker: '第一部分 · 真实开发数据与规模',
     dataTitle: '覆盖同分支、跨分支与跨仓库的二十类真实开发场景',
-    dataIntro: '真实的软件开发往往由一系列相互关联的 PR 共同推进。SWE-Ark 从 132 个开源仓库的版本历史中追踪代码演化、符号引用与跨分支移植关系，构建了 70,383 张有向开发图，覆盖同分支、跨分支与跨仓库三个层级、9 个场景组和 20 类典型开发场景。',
+    dataIntro: `真实的软件开发往往由一系列相互关联的 PR 共同推进。SWE-Ark 从 ${format(snapshot.n_repos)} 个开源仓库的版本历史中追踪代码演化、符号引用与跨分支移植关系，构建了 ${format(snapshot.n_graphs)} 张有向开发图，覆盖同分支、跨分支与跨仓库三个层级、9 个场景组和 20 类典型开发场景。`,
     settingNotes: [
       '围绕同一目标分支开展能力扩展、前置重构、并行分解与多模块集成、接口渐进弃用及多轮缺陷修复。',
       '在代码结构或接口已分化的维护分支间完成特性与修复移植、前置依赖补齐、冲突合流与选择性同步。',
